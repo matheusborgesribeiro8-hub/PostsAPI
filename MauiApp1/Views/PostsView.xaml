@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.Views.PostsView"
+             Title="Lista de Posts">
+
+    <Grid RowDefinitions="Auto,*" Padding="20" RowSpacing="15">
+
+        <Button 
+            Grid.Row="0"
+            Text="Carregar Posts da API" 
+            Command="{Binding CarregarPostsCommand}" />
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Posts}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,5" Padding="15">
+                        <VerticalStackLayout Spacing="5">
+
+                            <HorizontalStackLayout Spacing="15">
+                                <Label Text="{Binding Id, StringFormat='Post #{0}'}" FontSize="12" FontAttributes="Bold" />
+                                <Label Text="{Binding UserId, StringFormat='Usuário: {0}'}" FontSize="12" FontAttributes="Bold" />
+                            </HorizontalStackLayout>
+
+                            <Label Text="{Binding Title}" FontAttributes="Bold" FontSize="16" />
+                            <Label Text="{Binding Body}" FontSize="14" />
+
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
